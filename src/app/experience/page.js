@@ -32,54 +32,56 @@ function Experience() {
                                 {/* DOT AND LINE AND DESCRIPTION */}
                                 <span className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full bg-base-content" />
 
+                                {/* ROUNDED BASE-200 CARD */}
+                                <div className="rounded-2xl border border-base-content/15 bg-base-200 p-4">
+                                    <time className="text-xs font-medium text-base-content/80">
+                                        {item.date}
+                                    </time>
 
-                                <time className="text-xs font-medium text-base-content/80">
-                                    {item.date}
-                                </time>
+                                    <h3 className="text-lg font-semibold text-base-content">
+                                        {item.title}
+                                    </h3>
 
-                                <h3 className="text-lg font-semibold text-base-content">
-                                    {item.title}
-                                </h3>
+                                    <h4 className="text-sm font-semibold text-base-content">
+                                        {item.role}
+                                    </h4>
 
-                                <h4 className="text-sm font-semibold text-base-content">
-                                    {item.role}
-                                </h4>
+                                    <p className="mt-0.5 text-sm text-base-content/80">
+                                        {item.description}
+                                    </p>
 
-                                <p className="mt-0.5 text-sm text-base-content/80">
-                                    {item.description}
-                                </p>
-
-                                {/* SKILLS */}
-                                {item.skills && item.skills.length > 0 && (
-                                    <div className="mt-5">
-                                        <h4 className="text-xs font-bold uppercase tracking-wider text-base-content/60">
-                                            Skills
-                                        </h4>
-                                        <ul className="mt-2 space-y-1 text-sm">
-                                            {item.skills.map((skill, skillIndex) => (
-                                                <li
-                                                    key={skillIndex}
-                                                    className="flex items-start gap-3 leading-snug"
-                                                >
-                                                    <span
-                                                        aria-hidden="true"
-                                                        className="mt-0.5 shrink-0 text-xs text-base-content/70"
+                                    {/* SKILLS */}
+                                    {item.skills && item.skills.length > 0 && (
+                                        <div className="mt-5">
+                                            <h4 className="text-xs font-bold uppercase tracking-wider text-base-content/60">
+                                                Skills
+                                            </h4>
+                                            <ul className="mt-2 space-y-1 text-sm">
+                                                {item.skills.map((skill, skillIndex) => (
+                                                    <li
+                                                        key={skillIndex}
+                                                        className="flex items-start gap-3 leading-snug"
                                                     >
-                                                        ✦
-                                                    </span>
-                                                    <div>
-                                                        <span className="font-semibold text-base-content">
-                                                            {skill.name}:{" "}
+                                                        <span
+                                                            aria-hidden="true"
+                                                            className="mt-0.5 shrink-0 text-xs text-base-content/70"
+                                                        >
+                                                            ✦
                                                         </span>
-                                                        <span className="text-base-content/80">
-                                                            {skill.description}
-                                                        </span>
-                                                    </div>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                )}
+                                                        <div>
+                                                            <span className="font-semibold text-base-content">
+                                                                {skill.name}:{" "}
+                                                            </span>
+                                                            <span className="text-base-content/80">
+                                                                {skill.description}
+                                                            </span>
+                                                        </div>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+                                </div>
                             </li>
                         ))}
                     </ol>

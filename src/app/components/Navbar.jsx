@@ -115,7 +115,7 @@ export default function Navbar() {
 
                 <li>
                   <Link href="/cutebonus" className="hover:underline">
-                    Contact
+                    Bonus
                   </Link>
                 </li>
               </ul>
