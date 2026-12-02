@@ -12,8 +12,8 @@ function Contact() {
         <>
             <div className="md:w-[700px] w-[100%] mt-5 p-4">
                 <main className="flex flex-col gap-2">
-                    <h1 className="text-xl font-medium">
-                        ✧ Bonus/Hobbies ✧
+                    <h1 className="flex justify-center rounded-full border border-base-content/20 bg-base-200/70 px-6 py-2 text-2xl font-medium">
+                       ⋆.˚✮  Bonus  ✮˚.⋆
                     </h1>
                     <div className="p-1">
                         <form
