@@ -5,7 +5,15 @@ export default function Profile() {
     return (
         <>
 
-            <div className="flex gap-[5px] items-center mt-1">
+            {/* HOME PAGE BANNER */}
+                <div className="mt-4 w-full overflow-hidden rounded-2xl border-2 border-base-content/20 bg-base-200">
+                    <img
+                        src={about.banner || "images/art/banner.png"}
+                        alt="About Me banner"
+                        className="h-44 w-full object-cover sm:h-56"
+                    />
+                </div>
+            <div className="flex gap-[5px] items-center mt-5">
                 <h1 className="text-2xl font-semibold">{about.name}</h1>
 
             </div>
@@ -25,6 +33,7 @@ export default function Profile() {
                         className="lucide lucide-artstation cursor-pointer"
                     >
                         <path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.379.482-.907.482-1.488z" />
+                        <polygon points="12.5 14.65 7.45 6.91 2.4 14.65" />
                     </svg>
                 </a>
 

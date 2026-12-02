@@ -12,10 +12,10 @@ function Experience() {
         <>
             <div className="mt-10 scroll-mt-14" id="experience">
                 <h2 className="flex justify-center rounded-full border border-base-content/20 bg-base-200/70 px-6 py-2 text-2xl font-medium">
-                    ✧ Work Experience ✧
+                    ⋆.˚✮  Work Experience  ✮˚.⋆
                 </h2>
-                <div className="mt-6">
-                    <ol className="relative ml-20 space-y-8 border-l-2 border-gray-200 dark:border-gray-500">
+                <div className="mt-6 flex flex-col">
+                    <ol className="relative ml-20 space-y-10 border-l-2 border-gray-200 dark:border-gray-500">
                         {experience.map((item, index) => (
                             <li key={index} className="relative min-h-14 pl-6">
                                 {/* LEFT PICTURE */}
@@ -29,8 +29,9 @@ function Experience() {
                                     <div className="absolute -left-20 top-0 size-14 rounded-lg bg-base-200" />
                                 )}
 
-                                {/* DOT + LINE AND DESCRIPTION */}
+                                {/* DOT AND LINE AND DESCRIPTION */}
                                 <span className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full bg-base-content" />
+
 
                                 <time className="text-xs font-medium text-base-content/80">
                                     {item.date}
