@@ -121,6 +121,7 @@ export default function Navbar() {
               </ul>
             </div>
 
+        {/*
             <div className="flex items-center gap-2">
               <button
                 className="flex sm:hidden"
@@ -181,6 +182,8 @@ export default function Navbar() {
                 </label>
               </button>
             </div>
+
+            */}
           </div>
         </div>
       </div>
