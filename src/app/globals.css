@@ -4,6 +4,29 @@
   themes: light --default, dark --prefersdark;
 }
 
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-base-100: #ffffff; /* Main Background Color (was dark purple-slate) */
+  --color-base-200: #f5f2fc; /* Soft lavender-white surface for cards */
+  --color-base-300: #e3dcf5; /* Muted lavender border / pill surface */
+  --color-base-content: #2b2142; /* Deep purple text & icons (was light off-white) */
+  --color-primary: #5b3df5; /* Rich purple accent (was soft periwinkle #a5b4fc) */
+  --color-primary-content: #ffffff; /* White text on primary purple */
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  --color-base-100: #343147;
+  --color-base-200: #1F1C26;
+  --color-base-300: #C9C1DE;
+  --color-base-content: #f3f0fa;
+  --color-primary: #a5b4fc;
+  --color-primary-content: #141318;
+}
+
 /*@custom-variant dark (@media (prefers-color-scheme: dark), :root:has(input.theme-controller[value=dark]:checked) &);*/
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
@@ -46,4 +69,17 @@ html, body {
   -ms-overflow-style: none;
    scroll-behavior: smooth;
    font-family: "Rethink Sans";
+}
+
+@keyframes star-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.4deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.5deg);
+  }
+}
+
+.animate-star-float {
+  animation: star-float 5.5s ease-in-out infinite;
 }
