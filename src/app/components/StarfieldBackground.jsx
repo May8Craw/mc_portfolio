@@ -13,27 +13,35 @@ export default function StarfieldBackground({
   targetRef,
   minGapPx = 110,
   fullViewport = false,
+  onlyMargins = true,
+  centerColumnWidth = 700,
+  marginBufferPx = 12,
+  parallaxSpeed = 0.15,
 }) {
   const selfRef = useRef(null);
   const [stars, setStars] = useState([]);
+  const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
     const measureEl = targetRef?.current ?? selfRef.current?.parentElement;
     if (!measureEl && !fullViewport) return;
 
     const generateSpacedStars = () => {
-      const width = Math.max(
-        fullViewport ? window.innerWidth : measureEl.clientWidth,
-        window.innerWidth || 0,
-        320
-      );
+      const width = fullViewport
+        ? window.innerWidth || 320
+        : Math.max(measureEl?.clientWidth ?? 0, window.innerWidth || 0, 320);
 
       const height = Math.max(
-        fullViewport ? window.innerHeight : measureEl.scrollHeight,
+        fullViewport ? window.innerHeight : measureEl?.scrollHeight ?? 0,
         measureEl?.getBoundingClientRect().height ?? 0,
         window.innerHeight || 0,
         600
       );
+
+      const hasSideMargins =
+        onlyMargins && width > centerColumnWidth + marginBufferPx * 2;
+      const centerLeft = (width - centerColumnWidth) / 2 - marginBufferPx;
+      const centerRight = (width + centerColumnWidth) / 2 + marginBufferPx;
 
       const placed = [];
       const maxAttempts = 2500;
@@ -47,10 +55,12 @@ export default function StarfieldBackground({
         const r4 = seededRandom(attempt * 5 + 4);
         const r5 = seededRandom(attempt * 5 + 5);
 
-        const xPx =
-          padding + r2 * Math.max(width - padding * 2, 40);
-        const yPx =
-          padding + r3 * Math.max(height - padding * 2, 40);
+        const xPx = padding + r2 * Math.max(width - padding * 2, 40);
+        const yPx = padding + r3 * Math.max(height - padding * 2, 40);
+
+        if (hasSideMargins && xPx > centerLeft && xPx < centerRight) {
+          continue;
+        }
 
         const tooClose = placed.some((existing) => {
           const dx = existing.xPx - xPx;
@@ -68,6 +78,7 @@ export default function StarfieldBackground({
           sizeRem: Number((0.75 + r4 * 0.85).toFixed(2)),
           opacity: Number((0.16 + r5 * 0.34).toFixed(2)),
           rotateDeg: Math.round((r2 - 0.5) * 36),
+          depthFactor: Number((0.7 + r5 * 0.6).toFixed(2)),
         });
       }
 
@@ -87,7 +98,34 @@ export default function StarfieldBackground({
       observer.disconnect();
       window.removeEventListener("resize", generateSpacedStars);
     };
-  }, [targetRef, minGapPx, fullViewport]);
+  }, [
+    targetRef,
+    minGapPx,
+    fullViewport,
+    onlyMargins,
+    centerColumnWidth,
+    marginBufferPx,
+  ]);
+
+  useEffect(() => {
+    let frameId = null;
+
+    const handleScroll = () => {
+      if (frameId !== null) return;
+      frameId = window.requestAnimationFrame(() => {
+        setScrollY(window.scrollY || window.pageYOffset || 0);
+        frameId = null;
+      });
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+    };
+  }, []);
 
   return (
     <div
@@ -99,21 +137,26 @@ export default function StarfieldBackground({
           : "absolute inset-0 min-h-full w-full"
       }`}
     >
-      {stars.map((star) => (
-        <span
-          key={star.id}
-          style={{
-            left: `${star.xPx}px`,
-            top: `${star.yPx}px`,
-            fontSize: `${star.sizeRem}rem`,
-            opacity: star.opacity,
-            transform: `translate(-50%, -50%) rotate(${star.rotateDeg}deg)`,
-          }}
-          className="absolute leading-none text-base-content"
-        >
-          {star.glyph}
-        </span>
-      ))}
+      {stars.map((star) => {
+        const yOffsetPx = -(scrollY * parallaxSpeed * star.depthFactor);
+
+        return (
+          <span
+            key={star.id}
+            style={{
+              left: `${star.xPx}px`,
+              top: `${star.yPx}px`,
+              fontSize: `${star.sizeRem}rem`,
+              opacity: star.opacity,
+              transform: `translate3d(-50%, calc(-50% + ${yOffsetPx.toFixed(1)}px), 0) rotate(${star.rotateDeg}deg)`,
+              willChange: "transform",
+            }}
+            className="absolute leading-none text-neutral-300"
+          >
+            {star.glyph}
+          </span>
+        );
+      })}
     </div>
   );
 }

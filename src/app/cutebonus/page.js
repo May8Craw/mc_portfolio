@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import StarfieldBackground from "../components/StarfieldBackground";
+import QuestionBox from "../components/QuestionBox";
 
 const BONUS_CARDS = [
   {
@@ -9,7 +10,7 @@ const BONUS_CARDS = [
     question: "Do you have any pets?",
     answer:
       "I have one dog named Willow! In the future, I would love to see what it is like to have cats, but currently some of my family members are allergic.",
-    image: "/images/questions/willow.jpg",
+    image: "/images/questions/willow.jpeg",
     imageAlt: "My dog, Willow! She's a black Shih Tzu",
   },
   {
@@ -30,16 +31,15 @@ export default function CuteBonus() {
       ref={tabContainerRef}
       className="relative min-h-screen w-full overflow-x-clip"
     >
-      <StarfieldBackground targetRef={tabContainerRef} minGapPx={120} />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-4 py-10">
+      <div className="relative z-5 mx-auto max-w-4xl px-4 py-10">
         <h1 className="flex justify-center rounded-full border border-base-content/20 bg-base-200/70 px-6 py-2 text-2xl font-medium">
           ⋆.˚✮  Bonus: Q &amp; A  ✮˚.⋆
         </h1>
 
-        <p className="mt-4 text-center text-sm text-base-content/80">
-          Ask me some questions through email! I might add some of the answers here :D
-        </p>
+        <div className="mt-2">
+          <QuestionBox />
+        </div>
 
         <div className="mt-8 space-y-8">
           {BONUS_CARDS.map((card, index) => (

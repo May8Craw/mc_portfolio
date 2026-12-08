@@ -86,7 +86,7 @@ export default function Navbar() {
                         <Link
                           key={idx}
                           href={`/projects?project=${key}`}
-                          className="block rounded-lg px-3 py-1.5 text-center text-sm font-medium text-base-content hover:bg-base-200"
+                          className="block rounded-lg px-3 py-1.5 text-center text-sm font-medium text-base-content hover:bg-base-200 z-100"
                         >
                           {proj.title}
                         </Link>
