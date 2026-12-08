@@ -1,7 +1,7 @@
 export const about = {
     name: "⋆｡‧˚ʚ Maya Crawford ɞ˚‧｡⋆",
     role: "Designer // Artist // Game Developer // Creative Storyteller",
-    about: "Pleased to meet you! My name is Maya Crawford, and I am a game developer, UI/UX designer, artist!! My dream is to be a part of something that inspires and fills others with joy, just like games, shows, and movies have had an impact on me. I love tackling creative challenges and working with others to bring meaningful experiences to life, and I would love to tell unique stories about underrepresented communities with you! ٩(ˊᗜˋ*)و ♡ ",
+    about: "Pleased to meet you! My name is Maya Crawford, and I am a game developer, UI/UX designer, and artist!! My dream is to be a part of something that inspires and fills others with joy, just like games, shows, and movies have had an impact on me. I love tackling creative challenges and working with others to bring meaningful experiences to life, and I would love to tell unique stories about underrepresented communities with you! ٩(ˊᗜˋ*)و ♡ ",
     email: "mayacrawford9108@gmail.com",
 };
 
