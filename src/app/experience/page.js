@@ -10,61 +10,61 @@ export const metadata = {
 function Experience() {
     return (
         <>
-            <div className="mt-10 scroll-mt-14" id="experience">
+            <div className="mt-10 scroll-mt-14 px-4 sm:px-6" id="experience">
                 <h2 className="flex justify-center rounded-full border border-base-content/20 bg-base-200/70 px-6 py-2 text-2xl font-medium">
                     ⋆.˚✮  Work Experience  ✮˚.⋆
                 </h2>
                 <div className="mt-6 flex flex-col">
-                    <ol className="relative ml-20 space-y-10 border-l-2 border-gray-200 dark:border-gray-500">
+                    <ol className="relative ml-14 sm:ml-16 space-y-8 border-l-2 border-base-content/20">
                         {experience.map((item, index) => (
-                            <li key={index} className="relative min-h-14 pl-6">
+                            <li key={index} className="relative min-h-12 pl-5 sm:pl-6">
                                 {/* LEFT PICTURE */}
                                 {item.image ? (
                                     <img
                                         src={item.image}
                                         alt={item.imageAlt ?? item.title}
-                                        className="absolute -left-20 top-0 size-14 rounded-lg object-cover border border-base-content/10"
+                                        className="absolute -left-14 sm:-left-16 top-0 size-11 sm:size-12 rounded-lg object-cover border border-base-content/15"
                                     />
                                 ) : (
-                                    <div className="absolute -left-20 top-0 size-14 rounded-lg bg-base-200" />
+                                    <div className="absolute -left-14 sm:-left-16 top-0 size-11 sm:size-12 rounded-lg bg-base-200 border border-base-content/10" />
                                 )}
 
-                                {/* DOT AND LINE AND DESCRIPTION */}
-                                <span className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full bg-base-content" />
+                                {/* DOT ON TIMELINE */}
+                                <span className="absolute -left-[7px] top-2 h-3 w-3 rounded-full bg-primary" />
 
                                 {/* ROUNDED BASE-200 CARD */}
-                                <div className="rounded-2xl border border-base-content/15 bg-base-200 p-4">
-                                    <time className="text-xs font-medium text-base-content/80">
+                                <div className="rounded-2xl border border-base-content/15 bg-base-200 p-4 sm:p-5">
+                                    <time className="text-xs font-medium text-base-content/75">
                                         {item.date}
                                     </time>
 
-                                    <h3 className="text-lg font-semibold text-base-content">
+                                    <h3 className="mt-0.5 text-lg font-semibold text-base-content">
                                         {item.title}
                                     </h3>
 
-                                    <h4 className="text-sm font-semibold text-base-content">
+                                    <h4 className="text-sm font-semibold text-base-content/90">
                                         {item.role}
                                     </h4>
 
-                                    <p className="mt-0.5 text-sm text-base-content/80">
+                                    <p className="mt-1.5 text-sm leading-relaxed text-base-content/80">
                                         {item.description}
                                     </p>
 
                                     {/* SKILLS */}
                                     {item.skills && item.skills.length > 0 && (
-                                        <div className="mt-5">
+                                        <div className="mt-4 pt-3 border-t border-base-content/10">
                                             <h4 className="text-xs font-bold uppercase tracking-wider text-base-content/60">
                                                 Skills
                                             </h4>
-                                            <ul className="mt-2 space-y-1 text-sm">
+                                            <ul className="mt-2 space-y-1.5 text-sm">
                                                 {item.skills.map((skill, skillIndex) => (
                                                     <li
                                                         key={skillIndex}
-                                                        className="flex items-start gap-3 leading-snug"
+                                                        className="flex items-start gap-2.5 leading-snug"
                                                     >
                                                         <span
                                                             aria-hidden="true"
-                                                            className="mt-0.5 shrink-0 text-xs text-base-content/70"
+                                                            className="mt-0.5 shrink-0 text-xs text-primary"
                                                         >
                                                             ✦
                                                         </span>

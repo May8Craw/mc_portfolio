@@ -1,5 +1,6 @@
 import "./globals.css";
 import Navbar from "./components/Navbar";
+import StarfieldBackground from "./components/StarfieldBackground";
 import { seo } from "@/data/data";
 import Footer from "./components/Footer";
 
@@ -26,13 +27,14 @@ export default function RootLayout({ children }) {
                     rel="stylesheet"
                 ></link>
             </head>
-            <body className={`antialiased overflow-auto`}>
-                <div className="w-[100%] md:w-[700px] m-auto">
-                    <Navbar />
-                    {children}
-                    <Footer />
-                </div>
-            </body>
+                <body className="relative antialiased overflow-auto bg-neutral-950">
+                <StarfieldBackground fullViewport centerColumnWidth={700} parallaxSpeed={.5} />
+                    <div className="relative z-10 w-[100%] md:w-[700px] m-auto bg-base-100 text-base-content min-h-screen">
+                        <Navbar />
+                        {children}
+                        <Footer />
+                    </div>
+                </body>
         </html>
     );
 }

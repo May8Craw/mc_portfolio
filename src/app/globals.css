@@ -83,3 +83,16 @@ html, body {
 .animate-star-float {
   animation: star-float 5.5s ease-in-out infinite;
 }
+
+@keyframes star-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.star-float {
+  animation: star-float 4s ease-in-out infinite;
+}

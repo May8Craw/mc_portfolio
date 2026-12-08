@@ -24,6 +24,14 @@ export default function About() {
                         </a>{" "}!
 
                     </p>
+                        <div className="mt-4">
+                            <img
+                                src="images/other/headshot.jpg"
+                                alt="My headshot!"
+                                className="h-60 w-60 rounded-full object-cover"
+                            />
+                        </div>
+
                 </div>
             </div>
         </>
